@@ -372,8 +372,13 @@
     document.querySelectorAll("[data-event]").forEach((node) => {
       node.textContent = EVENT[node.dataset.event];
     });
-    document.getElementById("event-when").textContent =
-      [EVENT.dateLabel, EVENT.time && EVENT.time.label].filter(Boolean).join(", ");
+    document
+      .getElementById("event-facts")
+      .append(
+        ...EVENT.facts.map(({ label, value }) =>
+          el("div", { class: "event__fact" }, el("dt", {}, label), el("dd", {}, value))
+        )
+      );
     document.getElementById("event-calendar").href = calendarUrl(EVENT);
     addEventData();
   }

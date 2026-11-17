@@ -1383,6 +1383,16 @@ body {
   color: var(--red-dark);
 }
 
+.event__subtitle {
+  color: var(--ink-muted);
+}
+
+.event__invite {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  color: var(--red-dark);
+}
+
 .event__body {
   grid-area: body;
   display: grid;
@@ -1440,7 +1450,7 @@ body {
   }
 
   .event__facts {
-    grid-template-columns: auto 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: var(--space-6);
   }
 }

@@ -186,30 +186,38 @@ const STORY_LISTS = {
  * button that opens Google Calendar with the details filled in.
  * date     → the first day, YYYY-MM-DD; endDate → the last day (null for one day).
  *            Both are used for the calendar entry.
- * time     → null for an all-day calendar entry; or { label, start: "HH:MM", end: "HH:MM" }
- *            (India time) to show the hours and put them in the calendar.
- *            PLACEHOLDER: the timings haven't been announced yet.
+ * time     → null for an all-day calendar entry (right for a run of days, since a timed entry
+ *            would be one long block); or { start: "HH:MM", end: "HH:MM" } (India time).
+ *            The daily hours are shown in `facts` instead.
+ * facts    → the details shown on the card, in order: { label, value }.
  * location → the address Google Calendar shows and links to Maps.
- *            PLACEHOLDER: confirm the venue name with the events team.
  */
 const EVENT = {
   eyebrow: "ಪ್ರದರ್ಶನ",
-  title: "71 ವರ್ಷ: ಪ್ರಜಾವಾಣಿಯಲ್ಲಿ ಕರುನಾಡು",
+  title: "ಕನ್ನಡ–ಕನ್ನಡಿ",
+  subtitle: "ಪ್ರಜಾವಾಣಿ–ಡೆಕ್ಕನ್‌ ಹೆರಾಲ್ಡ್‌ ಪತ್ರಿಕಾ ವರದಿಗಳ ಬೆಳಕಿನಲ್ಲಿ ಕರ್ನಾಟಕದ ಚರಿತ್ರೆಯಲ್ಲೊಂದು ಅನನ್ಯ ವಿಹಾರ",
   text:
-    "ಕರ್ನಾಟಕ ಮತ್ತು ಕನ್ನಡದ ಕುರಿತು ದಶಕಗಳಿಂದ ಪ್ರಜಾವಾಣಿ ಮತ್ತು ಡೆಕ್ಕನ್ ಹೆರಾಲ್ಡ್‌ನಲ್ಲಿ ಪ್ರಕಟವಾದ " +
-    "ಆಯ್ದ ಪುಟಗಳ ಪ್ರದರ್ಶನ. ಇತಿಹಾಸವನ್ನು ಅದು ಮೊದಲು ಮುದ್ರಣವಾದಂತೆಯೇ ನೋಡಲು ಬನ್ನಿ.",
-  day: "19–29",
+    "ಕನ್ನಡ ರಾಜ್ಯೋದಯದ ಐತಿಹಾಸಿಕ ಮೈಲಿಗಲ್ಲುಗಳು, ನಾಡಿನ ಪ್ರಮುಖ ಹೆಜ್ಜೆ ಗುರುತುಗಳು, ಹೆಮ್ಮೆ ಮೂಡಿಸಿದ ಸಾಧನೆಗಳು, " +
+    "ಮರೆಯಲಾಗದ, ಮರೆಯಬಾರದ ಘಟನೆಗಳನ್ನು ಯಥಾವತ್ತಾಗಿ ತೆರೆದಿಡಲಿವೆ ನಾಡಿನ ಹೆಮ್ಮೆಯ ಪತ್ರಿಕೆಗಳಾದ " +
+    "ಪ್ರಜಾವಾಣಿ–ಡೆಕ್ಕನ್‌ ಹೆರಾಲ್ಡ್‌ನ ಏಳು ದಶಕಗಳ ವರದಿಗಳು ಹಾಗೂ ಚಿತ್ರಗಳು.",
+  day: "19–28",
   month: "ನವೆಂಬರ್",
-  whenLabel: "ದಿನಾಂಕ",
-  whereLabel: "ಸ್ಥಳ",
-  dateLabel: "ನವೆಂಬರ್ 19ರಿಂದ 29ರವರೆಗೆ, 2026",
-  venue: "ರಂಗೋಲಿ ಮೆಟ್ರೋ ಆರ್ಟ್ ಸೆಂಟರ್, ಎಂ.ಜಿ. ರಸ್ತೆ, ಬೆಂಗಳೂರು",
+  facts: [
+    { label: "ಉದ್ಘಾಟನೆ", value: "ನವೆಂಬರ್ 19, ಸಂಜೆ 5ಕ್ಕೆ" },
+    { label: "ಉದ್ಘಾಟಕರು", value: "ಗಿರೀಶ ಕಾಸರವಳ್ಳಿ, ಖ್ಯಾತ ಚಿತ್ರ ನಿರ್ದೇಶಕರು" },
+    { label: "ಮುಖ್ಯ ಅತಿಥಿಗಳು", value: "ಎಲ್‌.ಕೆ. ಅತೀಕ್‌, ಮುಖ್ಯಮಂತ್ರಿಯವರ ಆರ್ಥಿಕ ಸಲಹೆಗಾರರು" },
+    { label: "ಪ್ರದರ್ಶನದ ಅವಧಿ", value: "ನವೆಂಬರ್ 19ರಿಂದ 28ರವರೆಗೆ, 2026" },
+    { label: "ಸಮಯ", value: "ಬೆಳಿಗ್ಗೆ 10ರಿಂದ ಸಂಜೆ 8ರವರೆಗೆ" },
+    { label: "ಸ್ಥಳ", value: "ವಿಸ್ಮಯ ಗ್ಯಾಲರಿ, ರಂಗೋಲಿ ಕಲಾಕೇಂದ್ರ, ಎಂ.ಜಿ. ರಸ್ತೆ ಮೆಟ್ರೊ ನಿಲ್ದಾಣ, ಬೆಂಗಳೂರು" },
+  ],
+  invite: "ಕನ್ನಡ ನಾಡಿನ ಚರಿತ್ರೆಯೊಳಗೊಂದು ಅನುಭವದ ಯಾತ್ರೆಗೆ ನಿಮಗಿದೋ ಆದರದ ಸ್ವಾಗತ",
   calendarButton: "Google ಕ್ಯಾಲೆಂಡರ್‌ಗೆ ಸೇರಿಸಿ",
-  calendarTitle: "71 ವರ್ಷ: ಪ್ರಜಾವಾಣಿಯಲ್ಲಿ ಕರುನಾಡು: ಪ್ರಜಾವಾಣಿ ಮತ್ತು ಡೆಕ್ಕನ್ ಹೆರಾಲ್ಡ್ ಪುಟಗಳ ಪ್ರದರ್ಶನ",
+  calendarTitle: "ಕನ್ನಡ–ಕನ್ನಡಿ: ಪ್ರಜಾವಾಣಿ–ಡೆಕ್ಕನ್‌ ಹೆರಾಲ್ಡ್‌ ಪತ್ರಿಕಾ ವರದಿಗಳ ಪ್ರದರ್ಶನ",
+  venue: "ವಿಸ್ಮಯ ಗ್ಯಾಲರಿ, ರಂಗೋಲಿ ಕಲಾಕೇಂದ್ರ, ಎಂ.ಜಿ. ರಸ್ತೆ ಮೆಟ್ರೊ ನಿಲ್ದಾಣ, ಬೆಂಗಳೂರು",
   date: "2026-11-19",
-  endDate: "2026-11-29",
+  endDate: "2026-11-28",
   time: null,
-  location: "Rangoli Metro Art Center, MG Road, Bengaluru",
+  location: "Vismaya Gallery, Rangoli Art Centre, MG Road Metro Station, Bengaluru",
 };
 
 /*

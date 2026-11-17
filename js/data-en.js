@@ -148,33 +148,40 @@ const STORY_LISTS = {
 /*
  * The exhibition announced right after the carousel, with an "Add to Google Calendar"
  * button that opens Google Calendar with the details filled in.
- * date     → YYYY-MM-DD; also used for the calendar entry.
- * time     → null for an all-day calendar entry; or { label, start: "HH:MM", end: "HH:MM" }
- *            (India time) to show the hours and put them in the calendar.
- *            PLACEHOLDER: the timings haven't been announced yet.
+ * date     → the first day, YYYY-MM-DD; endDate → the last day (null for one day).
+ *            Both are used for the calendar entry.
+ * time     → null for an all-day calendar entry (right for a run of days, since a timed entry
+ *            would be one long block); or { start: "HH:MM", end: "HH:MM" } (India time).
+ *            The daily hours are shown in `facts` instead.
+ * facts    → the details shown on the card, in order: { label, value }.
  * location → the address Google Calendar shows and links to Maps.
- *            PLACEHOLDER: confirm the venue name with the events team.
  */
 const EVENT = {
   eyebrow: "Exhibition",
-  title: "Karnataka: A Journey Through Newspaper Archives",
+  title: "Kannada-Kannadi",
+  subtitle: "Drawing on the archives of Deccan Herald and Prajavani: a journey through Karnataka’s history",
   text:
-    "Journey through Karnataka’s history, one newspaper page at a time. Featuring archival pages from " +
-    "Deccan Herald and Prajavani across the decades, this exclusive physical exhibition brings alive the " +
-    "defining moments, milestones and movements that have shaped Kannada and Karnataka. Step into the " +
-    "past and experience history as it first made headlines.",
-  day: "19–29",
+    "Seven decades of reportage and photographs from Deccan Herald and Prajavani chronicle the milestones " +
+    "of Karnataka statehood, the nation’s significant achievements, defining moments of pride and events " +
+    "that have left an enduring mark on the state.",
+  day: "19–28",
   month: "Nov",
-  whenLabel: "When",
-  whereLabel: "Where",
-  dateLabel: "19 to 29 November 2026",
-  venue: "Rangoli Metro Art Center, MG Road, Bengaluru",
+  facts: [
+    { label: "Inauguration", value: "November 19, 5:00 PM" },
+    { label: "Inaugural speaker", value: "Girish Kasaravalli, renowned film director" },
+    { label: "Chief guest", value: "L.K. Atheeq, Finance Advisor to the Chief Minister" },
+    { label: "Exhibition period", value: "November 19 to 28, 2026" },
+    { label: "Time", value: "10 AM to 8 PM" },
+    { label: "Venue", value: "Vismaya Gallery, Rangoli Art Center, M.G. Road Metro Station, Bengaluru" },
+  ],
+  invite: "An invitation to experience the rich and layered history of Karnataka.",
   calendarButton: "Add to Google Calendar",
-  calendarTitle: "Karnataka: A Journey Through Newspaper Archives (Deccan Herald and Prajavani exhibition)",
+  calendarTitle: "Kannada-Kannadi: Deccan Herald and Prajavani archive exhibition",
+  venue: "Vismaya Gallery, Rangoli Art Center, M.G. Road Metro Station, Bengaluru",
   date: "2026-11-19",
-  endDate: "2026-11-29",
+  endDate: "2026-11-28",
   time: null,
-  location: "Rangoli Metro Art Center, MG Road, Bengaluru",
+  location: "Vismaya Gallery, Rangoli Art Centre, MG Road Metro Station, Bengaluru",
 };
 
 /*

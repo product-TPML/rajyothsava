@@ -251,8 +251,10 @@ Define them as CSS custom properties in one place.
 
 - `EVENT` in each data file, shown right after the carousel on the Kannada page and
   second from last on the English page, above "About Karunadotsava" (owner, 2 November): the
-  physical exhibition of Prajavani and DH pages on Karnataka and Kannada (19 to 29 November,
-  Rangoli Metro Art Center, MG Road). Owner's request.
+  physical exhibition "Kannada-Kannadi" (ಕನ್ನಡ–ಕನ್ನಡಿ) of Prajavani and DH reports and pictures
+  (19 to 28 November, 10 am to 8 pm, Vismaya Gallery, Rangoli Art Centre, MG Road Metro Station;
+  inauguration 19 November, 5 pm, by Girish Kasaravalli, chief guest L.K. Atheeq). The card's
+  details are the `facts` list in `EVENT`, from the desk's text and invitation (owner's request).
 - "Add to Google Calendar" is a plain Google Calendar link built in `js/main.js`
   (`calendarUrl`) from `EVENT`; no accounts, scripts or tracking.
 - **Subscriber wall on the exhibition road** (`exhibition-road.html`, owner's request): the first
@@ -376,8 +378,9 @@ Define them as CSS custom properties in one place.
   The Vercel test copy (`*.vercel.app`) always shows the site, and `?preview` does elsewhere. The cards are `js/flip.js` + `.flip`, shared with the
   exhibition road's year. Text: `countdown…` in `UI`.
 - **Opening animation (owner's choice):** once a day per reader (India time, remembered in the
-  browser's localStorage, so a hard refresh doesn't replay it), and only on the home page: never
-  when the page opens on a "See all" list (`#all/…`). To see it again, use the footer's "watch again"
+  browser's localStorage, so a hard refresh doesn't replay it), and only when the address has
+  no `#part`: never on a "See all" list (`#all/…`), and never on the home page banner's link to the
+  exhibition (`#event`), so that click lands on the exhibition card (owner's request). To see it again, use the footer's "watch again"
   link (`?intro`); there is no replay-on-refresh switch.
 - **Hosting (owner's setup), as on the Dasara site:**
   - **One copy of each page, pasted as it is** (owner's rule: no second copies in `cms/`):
