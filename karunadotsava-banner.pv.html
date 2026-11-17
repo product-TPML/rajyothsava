@@ -6,7 +6,8 @@
       <title>ಕರುನಾಡೋತ್ಸವ ಬ್ಯಾನರ್ | ಪ್ರಜಾವಾಣಿ</title>
       <!-- Prajavani home page entry point for the Karunadotsava page, built on the Deepavali Deepamale banner
            (FE Experiments/Deepawali/deepawali-banner.pv.html): the same strip and breakpoints (103px, 58px on
-           phones). Flag colours instead of festival lights: the Karnataka map (the shape the page's
+           phones). Flag colours instead of festival lights: a faint gold lattice behind the words,
+           the Karnataka map (the shape the page's
            opening uses) filled with a waving yellow and red flag, the Gandaberunda in relief, swaying and turning,
            gold rules top and bottom, a soft shine passing across. Still for visitors who prefer reduced motion.
            Pasted as it is into the CMS: every address is written out in full. -->
@@ -23,6 +24,7 @@
          --yellow: #f6c744;
          --gold-light: #ffe9a8;
          --cream: #fffaf0;
+         --lattice: repeating-linear-gradient(45deg, rgba(246, 199, 68, .07) 0 1px, transparent 1px 16px), repeating-linear-gradient(-45deg, rgba(246, 199, 68, .07) 0 1px, transparent 1px 16px);
          --headline: 'Prajavani Headline', 'Prajavani Text', Georgia, serif;
          --text: 'Prajavani Text', Arial, sans-serif;
          position: relative;
@@ -32,7 +34,7 @@
          min-height: 103px;
          margin: 0 auto;
          border-radius: 4px;
-         background: radial-gradient(ellipse 45% 150% at 14% 50%, rgba(246, 199, 68, .22), transparent 70%), linear-gradient(100deg, var(--red-deep), var(--red-dark) 35%, var(--red) 100%);
+         background: radial-gradient(ellipse 30% 130% at 8% 50%, rgba(246, 199, 68, .32), transparent 70%), var(--lattice), linear-gradient(100deg, var(--red-deep), var(--red-dark) 35%, var(--red) 100%);
          color: var(--cream);
          font-family: var(--text);
          -webkit-font-smoothing: antialiased;
@@ -65,10 +67,11 @@
          .krn-bird i:last-child { filter: none; }
          @keyframes krn-turn { 0% { transform: rotateY(-18deg); } 30% { transform: rotateY(18deg); } 55% { transform: rotateY(-18deg); } 100% { transform: rotateY(342deg); } }
 
-         .krn-content { flex: 0 1 auto; min-width: 0; position: relative; z-index: 2; }
+         .krn-content { flex: 1 1 auto; min-width: 0; position: relative; z-index: 2; }
          .krn-eyebrow { display: flex; align-items: center; gap: 8px; margin: 0 0 3px; color: var(--yellow); font-size: 13px; font-weight: 600; line-height: 1.4; white-space: nowrap; }
          .krn-eyebrow::before, .krn-eyebrow::after { content: ""; width: 18px; height: 1px; background: currentColor; opacity: .7; }
-         .krn-title { margin: 0 0 2px; font: 600 30px/1.3 var(--headline); color: var(--cream); white-space: nowrap; text-shadow: 0 2px 14px rgba(40, 0, 8, .5); }
+         .krn-title { margin: 0 0 2px; overflow: hidden; text-overflow: ellipsis; font: 600 30px/1.3 var(--headline); color: var(--cream); white-space: nowrap; transition: opacity .4s ease, transform .4s ease; text-shadow: 0 2px 14px rgba(40, 0, 8, .5); }
+         .krn-title.is-leaving { opacity: 0; transform: translateY(-6px); }
          .krn-subtitle { margin: 0; font-size: 16px; line-height: 1.5; color: #fbe3e6; white-space: nowrap; }
 
          .krn-btn {
@@ -79,6 +82,10 @@
          box-shadow: 0 4px 14px rgba(40, 0, 8, .35);
          transition: transform .2s ease, box-shadow .2s ease;
          }
+         .krn-btn { overflow: hidden; animation: krn-pulse 3.5s ease-in-out infinite; }
+         .krn-btn::after { content: ""; position: absolute; top: 0; bottom: 0; left: -40%; width: 30%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .7), transparent); transform: skewX(-20deg); animation: krn-glint 3.5s ease-in-out infinite; }
+         @keyframes krn-glint { 0%, 55% { left: -40%; } 100% { left: 130%; } }
+         @keyframes krn-pulse { 0%, 100% { box-shadow: 0 4px 14px rgba(40, 0, 8, .35); } 50% { box-shadow: 0 4px 14px rgba(40, 0, 8, .35), 0 0 0 6px rgba(246, 199, 68, .22); } }
          .krn-btn i { font-style: normal; transition: transform .2s ease; }
          .krn-link:hover .krn-btn, .krn-link:focus-visible .krn-btn { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(40, 0, 8, .5); }
          .krn-link:hover .krn-btn i, .krn-link:focus-visible .krn-btn i { transform: translateX(3px); }
@@ -107,13 +114,14 @@
          /* Phones: a 58px strip: the mark, the headline with a yellow call to action, an arrow */
          @media (max-width: 767px) {
          .krn-banner, .krn-link { min-height: 58px; height: 58px; }
+         .krn-banner { --lattice: linear-gradient(transparent, transparent); }
          .krn-link { gap: 10px; padding: 8px 12px 4px 10px; }
          .krn-link::after { display: none; }
          .krn-subtitle, .krn-btn { display: none; }
-         .krn-map { position: absolute; right: 8px; top: 50%; height: 46px; margin: 0; transform: translateY(-50%); z-index: 1; opacity: .9; }
+         .krn-map { position: absolute; right: 10px; top: 50%; height: 38px; margin: 0; transform: translateY(-50%); z-index: 1; opacity: .85; }
          .krn-mark { height: 44px; }
          .krn-bird { --step: .6px; }
-         .krn-title { margin: 0; font-size: 16px; line-height: 1.3; white-space: normal; }
+         .krn-title { margin: 0; font-size: 16px; line-height: 1.3; }
          .krn-mobile-only { display: flex; align-items: center; gap: 5px; margin-top: 1px; color: var(--yellow); }
          .krn-mobile-cta { font-size: 12px; font-weight: 600; line-height: 1.4; white-space: nowrap; }
          .krn-mobile-arrow { font-style: normal; font-size: 13px; line-height: 1; transition: transform .2s ease; }
@@ -123,7 +131,8 @@
          @media (max-width: 374px) { .krn-mark { height: 36px; } .krn-title { font-size: 15px; } }
 
          @media (prefers-reduced-motion: reduce) {
-         .krn-map-wave, .krn-bird { animation: none; }
+         .krn-map-wave, .krn-bird, .krn-btn, .krn-btn::after { animation: none; }
+         .krn-title { transition: none; }
          .krn-link::after { display: none; }
          .krn-btn, .krn-btn i, .krn-mobile-arrow { transition: none; }
          }
@@ -139,9 +148,9 @@
 
             <div class="krn-content">
                <p class="krn-eyebrow">ಕನ್ನಡ ರಾಜ್ಯೋತ್ಸವ ವಿಶೇಷ</p>
-               <h2 class="krn-title">ನಾಡು, ನುಡಿಯ ವಿಶೇಷ ಕಥನಗಳು</h2>
-               <span class="krn-mobile-only"><span class="krn-mobile-cta">ಕಥನ · ವಿಡಿಯೊ · ಫೋಟೊ · ನುಡಿಮುತ್ತು</span><i class="krn-mobile-arrow" aria-hidden="true">&rarr;</i></span>
-               <p class="krn-subtitle">ಲೇಖನಗಳು, ವಿಡಿಯೊ, ಫೋಟೊ ಕಥನಗಳು, ದಿನದ ನುಡಿಮುತ್ತು. ನಿಮ್ಮದೇ ಪೋಸ್ಟರ್ ಕೂಡ.</p>
+               <h2 class="krn-title" id="krn-title">ನಾಡು, ನುಡಿಯ ವಿಶೇಷ ಕಥನಗಳು</h2>
+               <span class="krn-mobile-only"><span class="krn-mobile-cta">ಓದಿ, ನೋಡಿ</span><i class="krn-mobile-arrow" aria-hidden="true">&rarr;</i></span>
+               <p class="krn-subtitle">ಲೇಖನಗಳು, ವಿಡಿಯೊ, ಫೋಟೊ ಕಥನಗಳು, ದಿನದ ನುಡಿಮುತ್ತು, ಕುತೂಹಲದ ಸಂಗತಿಗಳು.</p>
             </div>
 
             <svg class="krn-map" viewBox="-4 -4 261 408" aria-hidden="true">
@@ -156,5 +165,34 @@
             <span class="krn-btn">ಓದಿ, ನೋಡಿ <i aria-hidden="true">&rarr;</i></span>
          </a>
       </div>
+      <script>
+      // The headline reads out the desk's top stories in turn (the "karunadotsava-top" collection), then
+      // returns to the fixed line. The collection can only be read from prajavani.net itself; anywhere
+      // else, or if it can't be read, the fixed line stays. Off for visitors who prefer reduced motion, and on phones, where the strip stays calm.
+      (function () {
+         if (window.matchMedia('(prefers-reduced-motion: reduce), (max-width: 767px)').matches) return;
+         var title = document.getElementById('krn-title');
+         var banner = title.closest('.krn-banner');
+         var lines = [title.textContent], index = 0, paused = false;
+         fetch('/api/v1/collections/karunadotsava-top?limit=6&story-fields=headline', { signal: AbortSignal.timeout(5000) })
+            .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+            .then(function (data) {
+               data.items.forEach(function (item) { if (item.type === 'story' && item.story.headline) lines.push(item.story.headline); });
+               if (lines.length > 1) setInterval(next, 4500);
+            })
+            .catch(function () {});
+         banner.addEventListener('mouseenter', function () { paused = true; });
+         banner.addEventListener('mouseleave', function () { paused = false; });
+         function next() {
+            if (paused || document.hidden) return;
+            title.classList.add('is-leaving');
+            setTimeout(function () {
+               index = (index + 1) % lines.length;
+               title.textContent = lines[index];
+               title.classList.remove('is-leaving');
+            }, 400);
+         }
+      })();
+      </script>
    </body>
 </html>
