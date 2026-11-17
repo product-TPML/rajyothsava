@@ -44,6 +44,10 @@
     return node;
   }
 
+  /* "plain *marked* words" → text and <em> nodes; stripEmphasis gives the same words without the marks. */
+  const emphasis = (text) => text.split("*").map((part, i) => (i % 2 ? el("em", {}, part) : part));
+  const stripEmphasis = (text) => text.replaceAll("*", "");
+
   /*
    * A page view for Google Tag Manager, in the shape prajavani.net and deccanherald.com push
    * for their own pages, so their GTM page_view triggers count this page (as on the Dasara
@@ -360,7 +364,7 @@
       action: "TEMPLATE",
       text: event.calendarTitle,
       dates,
-      details: event.text,
+      details: stripEmphasis(event.text),
       location: event.location,
     });
     if (event.time) params.set("ctz", "Asia/Kolkata");
@@ -370,7 +374,7 @@
   /* data-event="key" fills an element's text from EVENT, like data-text does from UI. */
   function renderEvent() {
     document.querySelectorAll("[data-event]").forEach((node) => {
-      node.textContent = EVENT[node.dataset.event];
+      node.replaceChildren(...emphasis(EVENT[node.dataset.event]));
     });
     document
       .getElementById("event-facts")
@@ -393,7 +397,7 @@
       "@context": "https://schema.org",
       "@type": "ExhibitionEvent",
       name: EVENT.calendarTitle,
-      description: EVENT.text,
+      description: stripEmphasis(EVENT.text),
       startDate: EVENT.date,
       endDate: EVENT.endDate || EVENT.date,
       eventStatus: "https://schema.org/EventScheduled",

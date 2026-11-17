@@ -217,7 +217,7 @@ const EVENT = {
   date: "2026-11-19",
   endDate: "2026-11-28",
   time: null,
-  location: "Vismaya Gallery, Rangoli Art Centre, MG Road Metro Station, Bengaluru",
+  location: "Vismaya Gallery, Rangoli Art Centre, M G Road Metro Station, Bengaluru",
 };
 
 /*

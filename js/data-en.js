@@ -154,34 +154,35 @@ const STORY_LISTS = {
  *            would be one long block); or { start: "HH:MM", end: "HH:MM" } (India time).
  *            The daily hours are shown in `facts` instead.
  * facts    → the details shown on the card, in order: { label, value }.
+ * *words*  → in title, subtitle and text, words between asterisks are shown in italics.
  * location → the address Google Calendar shows and links to Maps.
  */
 const EVENT = {
   eyebrow: "Exhibition",
   title: "Kannada-Kannadi",
-  subtitle: "Drawing on the archives of Deccan Herald and Prajavani: a journey through Karnataka’s history",
+  subtitle: "Drawing on the archives of *Deccan Herald* and *Prajavani*: a journey through Karnataka’s history",
   text:
-    "Seven decades of reportage and photographs from Deccan Herald and Prajavani chronicle the milestones " +
+    "Seven decades of reportage and photographs from *Deccan Herald* and *Prajavani* chronicle the milestones " +
     "of Karnataka statehood, the nation’s significant achievements, defining moments of pride and events " +
-    "that have left an enduring mark on the state.",
+    "that have left an *enduring mark on the State*.",
   day: "19–28",
   month: "Nov",
   facts: [
-    { label: "Inauguration", value: "November 19, 5:00 PM" },
+    { label: "Inauguration", value: "November 19, 5 PM" },
     { label: "Inaugural speaker", value: "Girish Kasaravalli, renowned film director" },
-    { label: "Chief guest", value: "L.K. Atheeq, Finance Advisor to the Chief Minister" },
+    { label: "Chief guest", value: "L K Atheeq, Finance Advisor to the Chief Minister" },
     { label: "Exhibition period", value: "November 19 to 28, 2026" },
     { label: "Time", value: "10 AM to 8 PM" },
-    { label: "Venue", value: "Vismaya Gallery, Rangoli Art Center, M.G. Road Metro Station, Bengaluru" },
+    { label: "Venue", value: "Vismaya Gallery, Rangoli Art Center, M G Road Metro Station, Bengaluru" },
   ],
   invite: "An invitation to experience the rich and layered history of Karnataka.",
   calendarButton: "Add to Google Calendar",
   calendarTitle: "Kannada-Kannadi: Deccan Herald and Prajavani archive exhibition",
-  venue: "Vismaya Gallery, Rangoli Art Center, M.G. Road Metro Station, Bengaluru",
+  venue: "Vismaya Gallery, Rangoli Art Center, M G Road Metro Station, Bengaluru",
   date: "2026-11-19",
   endDate: "2026-11-28",
   time: null,
-  location: "Vismaya Gallery, Rangoli Art Centre, MG Road Metro Station, Bengaluru",
+  location: "Vismaya Gallery, Rangoli Art Centre, M G Road Metro Station, Bengaluru",
 };
 
 /*
