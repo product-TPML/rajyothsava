@@ -17,6 +17,7 @@ Plain HTML + CSS + vanilla JavaScript, no build step, no server of our own.
 - Content lives in `js/data.js` (Kannada) and `js/data-en.js` (English); `js/main.js` renders it.
 - Stories, photo stories and archives are read live from the newspapers' collections API; videos from a CMS JSON page.
 - Images are uploaded to the CMS media gallery and linked by address.
+- An address with a `#part` (e.g. `#event`) is kept in view while the page settles: `keepAddressedPartInView` in `js/main.js` re-scrolls to it as late-loading sections above it grow, and stops at the reader's first scroll, tap or key press (or after 8 seconds).
 
 ## Entry-point banner (`karunadotsava-banner.pv.html`)
 

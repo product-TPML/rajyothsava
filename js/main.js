@@ -1132,8 +1132,27 @@
     return;
   }
 
+  /*
+   * An address like #event is first scrolled to before the stories and photos above it have loaded,
+   * and they push it down. Until the reader scrolls or taps, keep that part in view as the page settles.
+   */
+  function keepAddressedPartInView() {
+    const part = document.getElementById(location.hash.slice(1));
+    if (!part) return;
+    const readerEvents = ["wheel", "touchstart", "keydown", "pointerdown"];
+    const settle = new ResizeObserver(() => part.scrollIntoView({ behavior: "instant" }));
+    const stop = () => {
+      settle.disconnect();
+      readerEvents.forEach((type) => removeEventListener(type, stop));
+    };
+    settle.observe(document.querySelector("main"));
+    readerEvents.forEach((type) => addEventListener(type, stop, { passive: true }));
+    setTimeout(stop, 8000);
+  }
+
   renderNavigation();
   renderEvent();
+  keepAddressedPartInView();
   const quotes = has("quotes-list") ? quotesRunSoFar() : [];
   if (quotes.length) renderQuotes(quotes);
   else document.querySelector(".quotes")?.remove();
