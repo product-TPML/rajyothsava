@@ -249,8 +249,8 @@ Define them as CSS custom properties in one place.
 
 ## Exhibition
 
-- `EVENT` in each data file, shown right after the carousel on the Kannada page and
-  second from last on the English page, above "About Karunadotsava" (owner, 2 November): the
+- `EVENT` in each data file, shown right after the carousel on both pages (English: owner moved it from
+  second-from-last, 18 November; the subscription banner now follows it): the
   physical exhibition "Kannada-Kannadi" (ಕನ್ನಡ–ಕನ್ನಡಿ) of Prajavani and DH reports and pictures
   (19 to 28 November, 10 am to 8 pm, Vismaya Gallery, Rangoli Art Centre, MG Road Metro Station;
   inauguration 19 November, 5 pm, by Girish Kasaravalli, chief guest L K Atheeq). The card's
