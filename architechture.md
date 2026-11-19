@@ -31,3 +31,9 @@ A self-contained, standalone file (its own CSS, no script), modelled on the Deep
 - The button has a passing shine and a soft pulse.
 - On phones it is kept calm: no lattice, a one-line call to action with the dates and a smaller map.
 - All motion stops for visitors who prefer reduced motion.
+
+## Exhibition invitation emails (`Exhibition Event/`)
+
+- Standalone email campaign, separate from the site: `email/invite-en.html` (Deccan Herald readers) and `email/invite-kn.html` (Prajavani readers). Table layout with inline styles, so mail apps render them.
+- Each has the top of the invitation poster as its header image (`email/images/header-*.jpg`, cropped from `DH.jpg` / `PV.jpg`), then live text, a red details box, and two buttons (Google Maps, Google Calendar).
+- The header images are linked by file name for now; upload them to the CMS media gallery and swap in the gallery addresses before sending.
