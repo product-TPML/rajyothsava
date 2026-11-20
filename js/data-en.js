@@ -168,9 +168,6 @@ const EVENT = {
   day: "19–28",
   month: "Nov",
   facts: [
-    { label: "Inauguration", value: "November 19, 5 PM" },
-    { label: "Inaugural speaker", value: "Girish Kasaravalli, renowned film director" },
-    { label: "Chief guest", value: "L K Atheeq, Finance Advisor to the Chief Minister" },
     { label: "Exhibition period", value: "November 19 to 28, 2026" },
     { label: "Time", value: "10 AM to 8 PM" },
     { label: "Venue", value: "Vismaya Gallery, Rangoli Art Center, M G Road Metro Station, Bengaluru" },

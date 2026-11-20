@@ -253,7 +253,7 @@ Define them as CSS custom properties in one place.
   second-from-last, 18 November; the subscription banner now follows it): the
   physical exhibition "Kannada-Kannadi" (ಕನ್ನಡ–ಕನ್ನಡಿ) of Prajavani and DH reports and pictures
   (19 to 28 November, 10 am to 8 pm, Vismaya Gallery, Rangoli Art Centre, MG Road Metro Station;
-  inauguration 19 November, 5 pm, by Girish Kasaravalli, chief guest L K Atheeq). The card's
+  the inauguration, its speaker and chief guest are left off the cards, owner's request, 20 November). The card's
   details are the `facts` list in `EVENT`, from the desk's text and invitation (owner's request). On the English card the newspaper names and "enduring mark on the State" are italic, marked with `*asterisks*` in `EVENT` (owner's request); the calendar entry and event data drop the marks.
 - "Add to Google Calendar" is a plain Google Calendar link built in `js/main.js`
   (`calendarUrl`) from `EVENT`; no accounts, scripts or tracking.
