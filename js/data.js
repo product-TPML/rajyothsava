@@ -182,42 +182,6 @@ const STORY_LISTS = {
 };
 
 /*
- * The exhibition announced right after the carousel, with an "Add to Google Calendar"
- * button that opens Google Calendar with the details filled in.
- * date     → the first day, YYYY-MM-DD; endDate → the last day (null for one day).
- *            Both are used for the calendar entry.
- * time     → null for an all-day calendar entry (right for a run of days, since a timed entry
- *            would be one long block); or { start: "HH:MM", end: "HH:MM" } (India time).
- *            The daily hours are shown in `facts` instead.
- * facts    → the details shown on the card, in order: { label, value }.
- * location → the address Google Calendar shows and links to Maps.
- */
-const EVENT = {
-  eyebrow: "ಪ್ರದರ್ಶನ",
-  title: "ಕನ್ನಡ–ಕನ್ನಡಿ",
-  subtitle: "ಪ್ರಜಾವಾಣಿ–ಡೆಕ್ಕನ್‌ ಹೆರಾಲ್ಡ್‌ ಪತ್ರಿಕಾ ವರದಿಗಳ ಬೆಳಕಿನಲ್ಲಿ ಕರ್ನಾಟಕದ ಚರಿತ್ರೆಯಲ್ಲೊಂದು ಅನನ್ಯ ವಿಹಾರ",
-  text:
-    "ಕನ್ನಡ ರಾಜ್ಯೋದಯದ ಐತಿಹಾಸಿಕ ಮೈಲಿಗಲ್ಲುಗಳು, ನಾಡಿನ ಪ್ರಮುಖ ಹೆಜ್ಜೆ ಗುರುತುಗಳು, ಹೆಮ್ಮೆ ಮೂಡಿಸಿದ ಸಾಧನೆಗಳು, " +
-    "ಮರೆಯಲಾಗದ, ಮರೆಯಬಾರದ ಘಟನೆಗಳನ್ನು ಯಥಾವತ್ತಾಗಿ ತೆರೆದಿಡಲಿವೆ ನಾಡಿನ ಹೆಮ್ಮೆಯ ಪತ್ರಿಕೆಗಳಾದ " +
-    "ಪ್ರಜಾವಾಣಿ–ಡೆಕ್ಕನ್‌ ಹೆರಾಲ್ಡ್‌ನ ಏಳು ದಶಕಗಳ ವರದಿಗಳು ಹಾಗೂ ಚಿತ್ರಗಳು.",
-  day: "19–28",
-  month: "ನವೆಂಬರ್",
-  facts: [
-    { label: "ಪ್ರದರ್ಶನದ ಅವಧಿ", value: "ನವೆಂಬರ್ 19ರಿಂದ 28ರವರೆಗೆ, 2026" },
-    { label: "ಸಮಯ", value: "ಬೆಳಿಗ್ಗೆ 10ರಿಂದ ಸಂಜೆ 8ರವರೆಗೆ" },
-    { label: "ಸ್ಥಳ", value: "ವಿಸ್ಮಯ ಗ್ಯಾಲರಿ, ರಂಗೋಲಿ ಕಲಾಕೇಂದ್ರ, ಎಂ.ಜಿ. ರಸ್ತೆ ಮೆಟ್ರೊ ನಿಲ್ದಾಣ, ಬೆಂಗಳೂರು" },
-  ],
-  invite: "ಕನ್ನಡ ನಾಡಿನ ಚರಿತ್ರೆಯೊಳಗೊಂದು ಅನುಭವದ ಯಾತ್ರೆಗೆ ನಿಮಗಿದೋ ಆದರದ ಸ್ವಾಗತ",
-  calendarButton: "Google ಕ್ಯಾಲೆಂಡರ್‌ಗೆ ಸೇರಿಸಿ",
-  calendarTitle: "ಕನ್ನಡ–ಕನ್ನಡಿ: ಪ್ರಜಾವಾಣಿ–ಡೆಕ್ಕನ್‌ ಹೆರಾಲ್ಡ್‌ ಪತ್ರಿಕಾ ವರದಿಗಳ ಪ್ರದರ್ಶನ",
-  venue: "ವಿಸ್ಮಯ ಗ್ಯಾಲರಿ, ರಂಗೋಲಿ ಕಲಾಕೇಂದ್ರ, ಎಂ.ಜಿ. ರಸ್ತೆ ಮೆಟ್ರೊ ನಿಲ್ದಾಣ, ಬೆಂಗಳೂರು",
-  date: "2026-11-19",
-  endDate: "2026-11-28",
-  time: null,
-  location: "Vismaya Gallery, Rangoli Art Centre, M G Road Metro Station, Bengaluru",
-};
-
-/*
  * Videos come from a page on the CMS that the editorial team keeps: a list of links
  * (YouTube videos, YouTube Shorts, Instagram Reels) in any order. The page sorts them:
  * wide YouTube videos go in the player and its list (the first in the player); Shorts

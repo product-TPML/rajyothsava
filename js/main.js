@@ -1,6 +1,6 @@
 /*
  * Builds the page from its data file (js/data.js, or js/data-en.js for the English
- * DH edition) and wires up search, menu, carousel, exhibition, quotes, videos, photo stories and archive.
+ * DH edition) and wires up search, menu, carousel, quotes, videos, photo stories and archive.
  */
 (() => {
   "use strict";
@@ -43,10 +43,6 @@
     node.append(...children.filter((child) => child !== false && child != null));
     return node;
   }
-
-  /* "plain *marked* words" → text and <em> nodes; stripEmphasis gives the same words without the marks. */
-  const emphasis = (text) => text.split("*").map((part, i) => (i % 2 ? el("em", {}, part) : part));
-  const stripEmphasis = (text) => text.replaceAll("*", "");
 
   /*
    * A page view for Google Tag Manager, in the shape prajavani.net and deccanherald.com push
@@ -345,70 +341,6 @@
         )
       )
     );
-  }
-
-  /* A Google Calendar "add event" link: all day, or with times in India time, over one day or several. */
-  function calendarUrl(event) {
-    const compact = (date) => date.replaceAll("-", "");
-    const lastDay = event.endDate || event.date;
-    let dates;
-    if (event.time) {
-      const at = (date, hhmm) => `${compact(date)}T${hhmm.replace(":", "")}00`;
-      dates = `${at(event.date, event.time.start)}/${at(lastDay, event.time.end)}`;
-    } else {
-      const next = new Date(`${lastDay}T00:00:00Z`);
-      next.setUTCDate(next.getUTCDate() + 1); // all-day entries end on the following day
-      dates = `${compact(event.date)}/${compact(next.toISOString().slice(0, 10))}`;
-    }
-    const params = new URLSearchParams({
-      action: "TEMPLATE",
-      text: event.calendarTitle,
-      dates,
-      details: stripEmphasis(event.text),
-      location: event.location,
-    });
-    if (event.time) params.set("ctz", "Asia/Kolkata");
-    return `https://calendar.google.com/calendar/render?${params}`;
-  }
-
-  /* data-event="key" fills an element's text from EVENT, like data-text does from UI. */
-  function renderEvent() {
-    document.querySelectorAll("[data-event]").forEach((node) => {
-      node.replaceChildren(...emphasis(EVENT[node.dataset.event]));
-    });
-    document
-      .getElementById("event-facts")
-      .append(
-        ...EVENT.facts.map(({ label, value }) =>
-          el("div", { class: "event__fact" }, el("dt", {}, label), el("dd", {}, value))
-        )
-      );
-    document.getElementById("event-calendar").href = calendarUrl(EVENT);
-    addEventData();
-  }
-
-  /*
-   * The exhibition as schema.org event data, so search engines can list it as an event.
-   * Built from EVENT, with the page's address, picture and publisher from #page-data.
-   */
-  function addEventData() {
-    const page = JSON.parse(document.getElementById("page-data").textContent);
-    const data = {
-      "@context": "https://schema.org",
-      "@type": "ExhibitionEvent",
-      name: EVENT.calendarTitle,
-      description: stripEmphasis(EVENT.text),
-      startDate: EVENT.date,
-      endDate: EVENT.endDate || EVENT.date,
-      eventStatus: "https://schema.org/EventScheduled",
-      eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-      location: { "@type": "Place", name: EVENT.venue, address: EVENT.location },
-      image: [page.primaryImageOfPage],
-      url: page.url,
-      organizer: page.publisher,
-      inLanguage: page.inLanguage,
-    };
-    document.head.append(el("script", { type: "application/ld+json" }, JSON.stringify(data)));
   }
 
   function storyCard(story, { lead = false } = {}) {
@@ -1137,7 +1069,7 @@
   }
 
   /*
-   * An address like #event is first scrolled to before the stories and photos above it have loaded,
+   * An address like #poster is first scrolled to before the stories and photos above it have loaded,
    * and they push it down. Until the reader scrolls or taps, keep that part in view as the page settles.
    */
   function keepAddressedPartInView() {
@@ -1155,7 +1087,6 @@
   }
 
   renderNavigation();
-  renderEvent();
   keepAddressedPartInView();
   const quotes = has("quotes-list") ? quotesRunSoFar() : [];
   if (quotes.length) renderQuotes(quotes);

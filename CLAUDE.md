@@ -249,14 +249,8 @@ Define them as CSS custom properties in one place.
 
 ## Exhibition
 
-- `EVENT` in each data file, shown right after the carousel on both pages (English: owner moved it from
-  second-from-last, 18 November; the subscription banner now follows it): the
-  physical exhibition "Kannada-Kannadi" (ಕನ್ನಡ–ಕನ್ನಡಿ) of Prajavani and DH reports and pictures
-  (19 to 28 November, 10 am to 8 pm, Vismaya Gallery, Rangoli Art Centre, MG Road Metro Station;
-  the inauguration, its speaker and chief guest are left off the cards, owner's request, 20 November). The card's
-  details are the `facts` list in `EVENT`, from the desk's text and invitation (owner's request). On the English card the newspaper names and "enduring mark on the State" are italic, marked with `*asterisks*` in `EVENT` (owner's request); the calendar entry and event data drop the marks.
-- "Add to Google Calendar" is a plain Google Calendar link built in `js/main.js`
-  (`calendarUrl`) from `EVENT`; no accounts, scripts or tracking.
+- The exhibition card ("Kannada-Kannadi") was removed from both pages on 30 November (owner's request): no `EVENT`,
+  card, calendar link or event data remain. `karunadotsava-banner.pv.html` still links to `#event`; retire it too if the exhibition is over.
 - **Subscriber wall on the exhibition road** (`exhibition-road.html`, owner's request): the first
   `FREE_STOPS` (5) pages are free, then non-subscribers get the wall (owner's choice: a free
   sample, then the wall). Login appears **only on the wall**, never in the site's menus (owner's
@@ -354,8 +348,6 @@ Define them as CSS custom properties in one place.
   (`hreflang` kn/en), and carries the title, description, share tags and `#page-data`
   (schema.org WebPage). These stay in the HTML, not the data files, because social apps
   never run scripts. If the addresses change, update them there and in `POSTER.address`.
-- The exhibition's schema.org event data is built in the browser from `EVENT` and
-  `#page-data` (`addEventData` in js/main.js), so its dates live in one place.
 - Share picture: `assets/social/share-pv.jpg` / `share-dh.jpg` (1200x630), made by
   `python tools/share-card.py` from the Karunadotsava marks.
 - Google Tag Manager, as on the Dasara site (owner's request): `GTM-MGBFQ9R` (Prajavani) in
@@ -379,8 +371,7 @@ Define them as CSS custom properties in one place.
   exhibition road's year. Text: `countdown…` in `UI`.
 - **Opening animation (owner's choice):** once a day per reader (India time, remembered in the
   browser's localStorage, so a hard refresh doesn't replay it), and only when the address has
-  no `#part`: never on a "See all" list (`#all/…`), and never on the home page banner's link to the
-  exhibition (`#event`), so that click lands on the exhibition card (owner's request). To see it again, use the footer's "watch again"
+  no `#part`: never on a "See all" list (`#all/…`), and never on a link to a part of the page. To see it again, use the footer's "watch again"
   link (`?intro`); there is no replay-on-refresh switch.
 - **Hosting (owner's setup), as on the Dasara site:**
   - **One copy of each page, pasted as it is** (owner's rule: no second copies in `cms/`):

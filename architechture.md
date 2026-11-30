@@ -16,9 +16,9 @@ Plain HTML + CSS + vanilla JavaScript, no build step, no server of our own.
 - `css/` and `js/` are served by Cloudflare Pages (rajyothsava.pages.dev); the pages link them by full address.
 - Content lives in `js/data.js` (Kannada) and `js/data-en.js` (English); `js/main.js` renders it.
 - Stories, photo stories and archives are read live from the newspapers' collections API; videos from a CMS JSON page.
-- Page order on both editions: carousel, exhibition card (`#event`), subscription banner, poster, then the remaining sections.
+- Page order on both editions: carousel, subscription banner, poster, then the remaining sections.
 - Images are uploaded to the CMS media gallery and linked by address.
-- An address with a `#part` (e.g. `#event`) is kept in view while the page settles: `keepAddressedPartInView` in `js/main.js` re-scrolls to it as late-loading sections above it grow, and stops at the reader's first scroll, tap or key press (or after 8 seconds).
+- An address with a `#part` (e.g. `#poster`) is kept in view while the page settles: `keepAddressedPartInView` in `js/main.js` re-scrolls to it as late-loading sections above it grow, and stops at the reader's first scroll, tap or key press (or after 8 seconds).
 
 ## Entry-point banner (`karunadotsava-banner.pv.html`)
 

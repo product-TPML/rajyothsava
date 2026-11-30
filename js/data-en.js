@@ -146,43 +146,6 @@ const STORY_LISTS = {
 };
 
 /*
- * The exhibition announced right after the carousel, with an "Add to Google Calendar"
- * button that opens Google Calendar with the details filled in.
- * date     → the first day, YYYY-MM-DD; endDate → the last day (null for one day).
- *            Both are used for the calendar entry.
- * time     → null for an all-day calendar entry (right for a run of days, since a timed entry
- *            would be one long block); or { start: "HH:MM", end: "HH:MM" } (India time).
- *            The daily hours are shown in `facts` instead.
- * facts    → the details shown on the card, in order: { label, value }.
- * *words*  → in title, subtitle and text, words between asterisks are shown in italics.
- * location → the address Google Calendar shows and links to Maps.
- */
-const EVENT = {
-  eyebrow: "Exhibition",
-  title: "Kannada-Kannadi",
-  subtitle: "Drawing on the archives of *Deccan Herald* and *Prajavani*: a journey through Karnataka’s history",
-  text:
-    "Seven decades of reportage and photographs from *Deccan Herald* and *Prajavani* chronicle the milestones " +
-    "of Karnataka statehood, the nation’s significant achievements, defining moments of pride and events " +
-    "that have left an *enduring mark on the State*.",
-  day: "19–28",
-  month: "Nov",
-  facts: [
-    { label: "Exhibition period", value: "November 19 to 28, 2026" },
-    { label: "Time", value: "10 AM to 8 PM" },
-    { label: "Venue", value: "Vismaya Gallery, Rangoli Art Center, M G Road Metro Station, Bengaluru" },
-  ],
-  invite: "An invitation to experience the rich and layered history of Karnataka.",
-  calendarButton: "Add to Google Calendar",
-  calendarTitle: "Kannada-Kannadi: Deccan Herald and Prajavani archive exhibition",
-  venue: "Vismaya Gallery, Rangoli Art Center, M G Road Metro Station, Bengaluru",
-  date: "2026-11-19",
-  endDate: "2026-11-28",
-  time: null,
-  location: "Vismaya Gallery, Rangoli Art Centre, M G Road Metro Station, Bengaluru",
-};
-
-/*
  * Poster maker. Readers add a photo and write, in a line, what makes them proud of
  * Kannada and Karnataka, what they dream for its future, or what Karnataka means to them.
  * The poster is 4:5 (1080×1350), the usual size for a shared picture.
